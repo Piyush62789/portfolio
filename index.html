@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piyush Sah – DevOps & Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe9e5;--bg2:#dcd9d3;--ink:#151514;--mute:#5d5b57;--gold:#151514;--gold2:#9b9892;--deep:#151514;--glass:rgba(247,246,243,.55);--edge:rgba(21,21,20,.16);--shadow:rgba(21,21,20,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#111110;--bg2:#1c1c1a;--ink:#f1efea;--mute:#a8a59e;--gold:#f1efea;--gold2:#a8a59e;--deep:#f1efea;--glass:rgba(34,34,32,.55);--edge:rgba(241,239,234,.2);--shadow:rgba(0,0,0,.45)}
+:root[data-theme=dark] .blob{opacity:.14}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;overflow-x:hidden;line-height:1.65;transition:background .5s,color .5s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:var(--gold2);top:-12vmax;left:-10vmax}
+.b2{width:38vmax;height:38vmax;background:#ffffff;bottom:-10vmax;right:-8vmax;animation-duration:24s}
+.b3{width:26vmax;height:26vmax;background:var(--gold);top:40%;left:55%;opacity:.3;animation-duration:30s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.2) rotate(40deg)}}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);border-radius:22px;box-shadow:0 10px 40px var(--shadow),inset 0 1px 0 rgba(255,255,255,.5)}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:8px 12px;width:min(920px,94%);border-radius:999px}
+nav .logo{font-family:Fraunces,serif;font-weight:800;font-size:1.15rem;margin-right:auto;padding-left:10px;color:var(--deep);text-decoration:none}
+nav a.l{color:var(--ink);text-decoration:none;font-size:.9rem;padding:8px 14px;border-radius:999px;transition:.25s}
+nav a.l:hover,nav a.l.on{background:var(--ink);color:var(--bg)}
+.ic{border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:var(--ink);padding:8px 10px;border-radius:50%}
+.ic:hover{background:var(--edge)}#menu{display:none}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--deep));z-index:30}
+section{max-width:1040px;margin:0 auto;padding:110px 22px 30px}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+section.tunnel{max-width:none;padding:0;height:100svh;position:relative;overflow:hidden;perspective:1200px;display:grid;place-items:center}
+#stage{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.tc{position:absolute;left:50%;top:50%;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;will-change:transform;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 10%,transparent),var(--glass))}
+.tc b{font-family:Fraunces,serif;font-size:1.25rem;line-height:1.15}.tc small{color:var(--deep);font-weight:700}
+.tc:hover{border-color:var(--gold);box-shadow:0 18px 50px var(--shadow),0 0 0 2px var(--gold2)}
+.ttl{position:relative;z-index:0;text-align:center;padding:0 20px;pointer-events:none}
+.ttl .role{margin-inline:auto}.ttl .lead{margin:0 auto}
+.tcta{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px}
+#hint{position:absolute;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom,0px));text-align:center;z-index:30;color:var(--mute);font-size:.85rem;pointer-events:none}
+#hint i{display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:blink 1.4s infinite}
+.hero h1{font-size:clamp(3rem,10vw,7rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:pop .9s cubic-bezier(.2,.9,.2,1) forwards;background:linear-gradient(120deg,var(--deep),var(--gold),var(--gold2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pop{to{opacity:1;transform:none}}
+.role{font-size:clamp(1.1rem,3vw,1.6rem);margin:18px 0 10px;min-height:2.2em;color:var(--mute)}
+.role b{color:var(--deep)}.caret{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:middle;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:58ch;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--edge);padding:13px 24px;border-radius:999px;color:var(--ink);background:var(--glass);backdrop-filter:blur(10px);text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn.p{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px var(--shadow)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stat{padding:24px;text-align:center}.stat b{font-family:Fraunces,serif;font-size:2.6rem;color:var(--deep);display:block}
+.about{padding:30px;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:inherit;cursor:pointer;border:1px solid var(--edge);background:var(--glass);color:var(--ink);padding:9px 18px;border-radius:999px;transition:.25s}
+.tab.on{background:var(--ink);color:var(--bg);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:26px;min-height:120px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:color-mix(in srgb,var(--ink) 8%,transparent);animation:in .5s both}
+@keyframes in{from{opacity:0;transform:scale(.7) translateY(10px)}}
+.tl{display:grid;gap:14px}
+.job{padding:0;overflow:hidden}
+.job button{all:unset;box-sizing:border-box;width:100%;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.job button:focus-visible,.btn:focus-visible,.tab:focus-visible,.ic:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.job h3{font-size:1.3rem}.job small{color:var(--mute)}
+.job .pl{font-size:1.6rem;color:var(--gold);transition:transform .35s}.job.open .pl{transform:rotate(45deg)}
+.job .body{max-height:0;overflow:hidden;transition:max-height .5s ease;padding:0 26px;color:var(--mute)}
+.job.open .body{padding-bottom:22px}.job li{margin:8px 0 0 18px}
+.card{padding:26px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .3s,box-shadow .3s;display:block;width:100%}
+.card:hover{box-shadow:0 18px 50px var(--shadow)}.card h3{margin-bottom:8px}
+.card p{color:var(--mute);font-size:.95rem}.tags{margin-top:14px;font-size:.8rem;color:var(--deep)}
+.card.hide{display:none}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(21,21,20,.45);backdrop-filter:blur(6px);padding:20px}
+.modal.on{display:grid}.mbox{max-width:560px;width:100%;padding:34px;animation:in .4s both;background:var(--bg)}
+.mbox ul{margin:14px 0 20px 18px}
+form{display:grid;gap:14px;padding:28px}
+#contact-modal .cbox{max-width:740px;width:100%;max-height:88vh;overflow-y:auto;padding:22px 24px;border-radius:20px;animation:in .3s both;background:var(--bg);box-shadow:0 24px 60px var(--shadow)}
+#contact-modal .cheader{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+#contact-modal .cheader h3{font-size:1.25rem;margin:0;font-family:Fraunces,Georgia,serif;color:var(--deep)}
+#contact-modal .csub{font-size:.78rem;color:var(--mute);margin-top:2px}
+#contact-modal .cclose{background:transparent;border:0;color:var(--ink);font-size:1.15rem;cursor:pointer;padding:4px 8px;border-radius:50%;line-height:1}
+#contact-modal .cclose:hover{background:var(--edge)}
+#contact-modal .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;align-items:start}
+#contact-modal .cinfo h4,#contact-modal .cform h4{font-size:.95rem;margin-bottom:8px;font-family:Fraunces,Georgia,serif;color:var(--deep)}
+#contact-modal .cdetails{display:grid;gap:7px}
+#contact-modal .citem{display:flex;align-items:center;gap:10px;padding:7px 11px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--edge)}
+#contact-modal .cicon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+#contact-modal .citem small{display:block;font-size:.62rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+#contact-modal .citem b{font-size:.82rem;color:var(--ink)}
+#contact-modal .clink{color:var(--deep);text-decoration:none;font-weight:700;font-size:.82rem;word-break:break-all}
+#contact-modal .clink:hover{color:var(--gold);text-decoration:underline}
+#contact-modal .cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#contact-modal .cbtns .btn{font-size:.76rem;padding:6px 12px}
+#contact-modal .cform{display:grid;gap:9px;padding:0}
+#contact-modal input,#contact-modal textarea{padding:8px 11px;font-size:.82rem;border-radius:10px}
+#contact-modal textarea{min-height:85px}
+#contact-modal .btn.p{padding:8px 16px;font-size:.84rem}
+#contact-modal #msg{font-size:.78rem;min-height:1.2em}
+input,textarea{font:inherit;color:var(--ink);padding:14px 16px;border-radius:14px;border:1px solid var(--edge);background:color-mix(in srgb,var(--ink) 6%,transparent);width:100%}
+textarea{min-height:130px;resize:vertical}
+#msg{min-height:1.4em;color:var(--deep);font-weight:700}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,120px);padding:12px 22px;border-radius:999px;z-index:60;transition:transform .4s}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;padding:50px 20px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:720px){#menu{display:block}nav a.l{display:none}nav.open{flex-wrap:wrap;border-radius:26px}nav.open a.l{display:block;width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 span{opacity:1;transform:none}}
+@media print{.blob,#bg,nav,.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="bg"></canvas>
+
+<nav class="glass" id="nav">
+<a class="logo" href="#home">Piyush Sah</a>
+<a class="l" href="#about">About</a><a class="l" href="#skills">Skills</a><a class="l" href="#experience">Experience</a><a class="l" href="#projects">Projects</a><a class="l" href="#contact">Contact</a>
+<button class="ic" id="theme" aria-label="Switch light or dark theme">◐</button>
+<button class="ic" id="menu" aria-label="Open menu">☰</button>
+</nav>
+
+<section class="tunnel" id="home">
+<div id="stage"></div>
+<div class="hero ttl" id="ttl">
+<h1 id="name" aria-label="Piyush Sah"></h1>
+<p class="role"><b id="typed"></b><span class="caret"></span></p>
+<p class="lead">I containerize apps, build CI/CD pipelines and deploy them on AWS. Computer Science student graduating in 2027, with machine learning as my second skill.</p>
+</div>
+<div id="hint">Scroll to fly through my work<i></i></div>
+<div class="tcta">
+<a class="btn p" href="#projects">View projects</a>
+<a class="btn" href="#contact">Contact me</a>
+<button class="btn" id="print">Save page as PDF</button>
+</div>
+</section>
+
+<section id="about">
+<h2 class="rv">About</h2>
+<div class="glass about rv"><p>I'm a Computer Science Engineering student at Parul Institute of Engineering &amp; Technology in Vadodara. Across three internships I've deployed backend services on AWS EC2, automated releases with Git, Linux and GitHub Actions, and built predictive models in Python. I'm looking for a DevOps, Cloud or MLOps role focused on deployment automation, monitoring and reliability.</p></div>
+<div class="grid g3">
+<div class="glass stat rv"><b data-n="3">0</b>Internships</div>
+<div class="glass stat rv"><b data-n="6">0</b>Projects built</div>
+<div class="glass stat rv"><b data-n="8">0</b>AWS services used</div>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="rv">Skills</h2>
+<div class="tabs rv" id="tabs"></div>
+<div class="glass chips rv" id="chips"></div>
+</section>
+
+<section id="experience">
+<h2 class="rv">Experience</h2>
+<div class="tl" id="tl"></div>
+</section>
+
+<section id="projects">
+<h2 class="rv">Projects</h2>
+<div class="tabs rv" id="ftabs"></div>
+<div class="grid g3" id="pg"></div>
+</section>
+
+<footer>© 2026 Piyush Sah · Vadodara, India · <button class="btn" id="footer-contact" style="font-size:.78rem;padding:4px 12px;margin-left:6px">Contact</button><br><button class="btn" id="top" style="margin-top:14px">Back to top</button></footer>
+
+<div class="modal" id="modal"><div class="glass mbox"><h3 id="mt"></h3><ul id="ml"></ul><button class="btn p" id="mc">Close</button></div></div>
+
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+  <div class="glass cbox">
+    <div class="cheader">
+      <div>
+        <h3 id="contact-title">Contact &amp; Personal Details</h3>
+        <p class="csub">Connect directly or send a message to my inbox</p>
+      </div>
+      <button class="cclose" id="contact-close" aria-label="Close dialog">✕</button>
+    </div>
+
+    <div class="cgrid">
+      <!-- Personal Details & Socials -->
+      <div class="cinfo">
+        <h4>Personal Details</h4>
+        <div class="cdetails">
+          <div class="citem">
+            <span class="cicon">👤</span>
+            <div>
+              <small>Name</small>
+              <b>Piyush Sah</b>
+            </div>
+          </div>
+          <div class="citem">
+            <span class="cicon">📍</span>
+            <div>
+              <small>Location</small>
+              <b>Vadodara, Gujarat, India</b>
+            </div>
+          </div>
+          <div class="citem">
+            <span class="cicon">🎓</span>
+            <div>
+              <small>Education</small>
+              <b>B.Tech CSE (2023–2027) · PIET</b>
+            </div>
+          </div>
+          <div class="citem">
+            <span class="cicon">✉️</span>
+            <div>
+              <small>Gmail</small>
+              <a class="clink" href="https://mail.google.com/mail/?view=cm&fs=1&to=piyushsah2304@gmail.com" target="_blank" rel="noopener">piyushsah2304@gmail.com ↗</a>
+            </div>
+          </div>
+          <div class="citem">
+            <span class="cicon">💼</span>
+            <div>
+              <small>Status</small>
+              <b style="color:#10b981">Available for Opportunities</b>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="margin:10px 0 6px">Direct Links</h4>
+        <div class="cbtns">
+          <a class="btn" href="https://www.linkedin.com/in/piyush-sah-743b05351" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Piyush62789" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=piyushsah2304@gmail.com" target="_blank" rel="noopener">Gmail ↗</a>
+          <button class="btn" id="copy-email-btn" type="button">Copy Gmail</button>
+        </div>
+      </div>
+
+      <!-- Send a Message Form -->
+      <form class="cform" id="form" action="https://formsubmit.co/piyushsah2304@gmail.com" method="POST">
+        <h4>Send a Message</h4>
+        <input id="fn" name="name" placeholder="Your name" autocomplete="name" required>
+        <input id="fe" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <textarea id="fm" name="message" placeholder="Your message" required></textarea>
+        <button class="btn p" id="fsub" type="submit">Send message</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="glass mbox"><h3 id="mt"></h3><ul id="ml"></ul><button class="btn p" id="mc">Close</button></div></div>
+<div class="toast glass" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2200)};
+// hero name letters
+$('#name').innerHTML=[...'Piyush Sah'].map((c,i)=>c==' '?'<br>':`<span style="animation-delay:${i*70}ms" aria-hidden="true">${c}</span>`).join('');
+// typed roles
+const roles=['DevOps Engineer','Cloud Engineer','MLOps Engineer','Docker & CI/CD builder'];let ri=0,ci=0,del=false;
+(function tick(){const w=roles[ri];ci+=del?-1:1;$('#typed').textContent=w.slice(0,ci);let d=del?40:90;if(!del&&ci==w.length){del=true;d=1400}else if(del&&ci==0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(tick,d)})();
+// theme
+const root=document.documentElement;
+$('#theme').onclick=()=>{const d=root.dataset.theme=='dark';root.dataset.theme=d?'light':'dark';toast(d?'Light theme':'Dark theme')};
+// menu
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$$('nav a.l').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+// email copy & contact modal
+const cpEmail=async()=>{try{await navigator.clipboard.writeText('piyushsah2304@gmail.com');toast('Gmail copied: piyushsah2304@gmail.com')}catch(e){toast('piyushsah2304@gmail.com')}};
+const cpeb=$('#copy-email-btn');if(cpeb)cpeb.onclick=cpEmail;
+const cm=$('#contact-modal');
+const openContact=e=>{if(e)e.preventDefault();cm.classList.add('on');$('#fn').focus()};
+const closeContact=()=>cm.classList.remove('on');
+$$('a[href="#contact"]').forEach(a=>a.onclick=openContact);
+const fc=$('#footer-contact');if(fc)fc.onclick=openContact;
+$('#contact-close').onclick=closeContact;
+cm.onclick=e=>{if(e.target==cm)closeContact()};
+if(location.hash=='#contact')openContact();
+addEventListener('hashchange',()=>{if(location.hash=='#contact')openContact()});
+$('#print').onclick=()=>window.print();
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// ripple
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),z=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+// skills
+const sk={'Cloud':['AWS EC2','S3','IAM','VPC','Lambda','CloudWatch','Route 53','Auto Scaling'],'DevOps':['Docker','Jenkins','GitHub Actions','CI/CD pipelines','Git'],'Systems':['Linux','Bash','Application deployment','Troubleshooting'],'Code & APIs':['Python','FastAPI','REST APIs','SQL'],'Machine learning':['Scikit-learn','Pandas','NumPy','Streamlit','YOLOv8','OpenCV','Whisper']};
+function showSk(k){$$('#tabs .tab').forEach(t=>t.classList.toggle('on',t.textContent==k));$('#chips').innerHTML=sk[k].map((s,i)=>`<span class="chip" style="animation-delay:${i*60}ms">${s}</span>`).join('')}
+$('#tabs').innerHTML=Object.keys(sk).map(k=>`<button class="tab">${k}</button>`).join('');
+$$('#tabs .tab').forEach(t=>t.onclick=()=>showSk(t.textContent));showSk('Cloud');
+// experience
+const jobs=[['DevOps Engineering Virtual Intern','UpStartInterns · Sep – Oct 2026',['Containerized an app with Docker using environment-variable configuration; it starts in two commands.','Built a 3-stage GitHub Actions pipeline (install, lint, test) on every push and pull request.','Proved failure detection by committing a deliberately broken change and confirming the pipeline failed.','Now working on automated deployment with tested rollback, health checks and structured logging.']],
+['Data Science Intern','Cognifyz IT Solutions · Jul – Aug 2026',['Cleaned, transformed and analyzed structured datasets, including feature engineering and EDA.','Built predictive models in Python with Scikit-learn and evaluated them with standard ML metrics.']],
+['DevOps Specialist','Mithila Coders Pvt. Ltd. · Nov 2025 – May 2026',['Containerized applications with Docker and deployed services on AWS EC2.','Automated deployment and maintenance with Git, Linux and CI/CD pipelines.','Worked with developers to deploy backend APIs and improve reliability.']]];
+$('#tl').innerHTML=jobs.map((j,i)=>`<div class="glass job rv${i==0?' open':''}"><button aria-expanded="${i==0}"><span><h3>${j[0]}</h3><small>${j[1]}</small></span><span class="pl">+</span></button><div class="body"><ul>${j[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+$$('.job').forEach(j=>{const b=j.querySelector('.body');if(j.classList.contains('open'))b.style.maxHeight=b.scrollHeight+'px';j.querySelector('button').onclick=()=>{const o=j.classList.toggle('open');b.style.maxHeight=o?b.scrollHeight+'px':0;j.querySelector('button').setAttribute('aria-expanded',o)}});
+// projects
+const pr=[['AWS Cloud Web App Deployment','DevOps','Containerized app on EC2 inside a custom VPC with S3, Lambda, IAM, Route 53 and CloudWatch.','EC2 · VPC · S3 · Lambda · GitHub Actions',['Deployed a containerized web app on AWS EC2 inside a custom VPC, with S3 storage and Lambda.','Configured IAM roles, Security Groups, Route 53 and CloudWatch monitoring.','Built a GitHub Actions pipeline that builds the Docker image and deploys on every push.']],
+['MailPilot AI','DevOps','FastAPI backend with health checks, containerized, with automated tests and image builds.','Docker · GitHub Actions · FastAPI',['Developed a FastAPI backend with health-check endpoints and containerized it with Docker.','Configured GitHub Actions for automated testing and Docker image builds.']],
+['AI Interior Designer','ML','Detects objects in a room photo and generates redesigned room images.','YOLOv8 · Stable Diffusion · FastAPI · React',['Used YOLOv8 for object detection and Stable Diffusion for image generation.','Built FastAPI REST APIs connected to a React frontend for real-time upload and analysis.','Evaluated deployment options and cloud resource limits.']],
+['TransDVARG Voice Assistant','ML','Multilingual voice assistant with speech-to-text, text-to-speech and translation.','Python · Ollama · Whisper · TTS',['Built speech-to-text, text-to-speech and translation in one assistant.','Integrated Ollama local LLMs for private, offline, low-latency inference.']],
+['House Price Prediction','ML','Regression models compared with cross-validation and tuning.','Scikit-learn · Pandas · NumPy',['Cleaned data, engineered features and handled missing values.','Compared Linear Regression, Random Forest and XGBoost using cross-validation and tuning.']],
+['Customer Churn Prediction','ML','Predicts churn from customer behavior and finds key churn indicators.','Scikit-learn · Pandas',['Performed feature engineering and EDA to find churn indicators.','Compared Decision Tree, Logistic Regression and Random Forest with cross-validation.']]];
+$('#ftabs').innerHTML=['All','DevOps','ML'].map((k,i)=>`<button class="tab${i?'':' on'}">${k}</button>`).join('');
+$('#pg').innerHTML=pr.map((p,i)=>`<button class="glass card rv" data-c="${p[1]}" data-i="${i}"><h3>${p[0]}</h3><p>${p[2]}</p><div class="tags">${p[3]}</div></button>`).join('');
+$$('#ftabs .tab').forEach(t=>t.onclick=()=>{$$('#ftabs .tab').forEach(x=>x.classList.toggle('on',x==t));$$('.card').forEach(c=>c.classList.toggle('hide',t.textContent!='All'&&c.dataset.c!=t.textContent))});
+const md=$('#modal');
+$$('.card').forEach(c=>{c.onclick=()=>{const p=pr[c.dataset.i];$('#mt').textContent=p[0];$('#ml').innerHTML=p[4].map(x=>`<li>${x}</li>`).join('');md.classList.add('on');$('#mc').focus()};
+c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`};c.onmouseleave=()=>c.style.transform=''});
+$('#mc').onclick=()=>md.classList.remove('on');md.onclick=e=>{if(e.target==md)md.classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key=='Escape'){md.classList.remove('on');cm.classList.remove('on')}});
+// contact form -> sends directly to email via FormSubmit API with mailto fallback
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const n=$('#fn').value.trim(),f=$('#fe').value.trim(),m=$('#fm').value.trim();
+  if(!n||!f||!m)return;
+  const btn=$('#fsub'),msg=$('#msg');
+  btn.disabled=true;
+  btn.textContent='Sending…';
+  msg.style.color='var(--deep)';
+  msg.textContent='Sending your message…';
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/piyushsah2304@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:n,
+        email:f,
+        message:m,
+        _subject:`Portfolio message from ${n}`,
+        _template:'table',
+        _captcha:'false'
+      })
+    });
+    const data=await res.json();
+    if(res.ok && (data.success==='true' || data.success===true)){
+      $('#form').reset();
+      msg.style.color='#10b981';
+      msg.textContent='✓ Message sent successfully! Check your inbox.';
+      toast('Message delivered!');
+    }else{
+      throw new Error(data.message||'Send failed');
+    }
+  }catch(err){
+    msg.style.color='#ef4444';
+    msg.textContent='Direct send failed. Opening Gmail compose in browser…';
+    setTimeout(()=>{
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=piyushsah2304@gmail.com&su=${encodeURIComponent('Portfolio message from '+n)}&body=${encodeURIComponent(m+'\n\n'+n+' ('+f+')')}`,'_blank');
+    },1200);
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Send message';
+  }
+};
+// reveal, counters, scroll bar, active nav
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);const b=x.target.querySelector('[data-n]');if(b){let n=0,t=+b.dataset.n;const s=setInterval(()=>{b.textContent=++n+'+';if(n>=t)clearInterval(s)},180)}}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+const secs=$$('section[id]');
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-160)cur=s.id});$$('nav a.l').forEach(a=>a.classList.toggle('on',a.hash=='#'+cur))},{passive:true});
+// perspective tunnel hero (vanilla port of the React component)
+const TC=[['AWS Cloud Deployment','Project',0],['MailPilot AI','Project',1],['AI Interior Designer','Project',2],['TransDVARG','Project',3],['Docker','Skill'],['GitHub Actions','Skill'],['House Price Model','Project',4],['Linux & Bash','Skill'],['Churn Prediction','Project',5]];
+const tn=$('#home'),st=$('#stage'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tgt=rm?.45:0,cur=tgt,px=0,py=0,tpx=0,tpy=0;
+const cards=TC.map((c,i)=>{const a=i*137.5*Math.PI/180,el=document.createElement('button');el.className='glass tc';el.innerHTML=`<small>${c[1]}</small><b>${c[0]}</b>`;
+el.onclick=()=>{if(c[1]=='Project'){const p=pr[c[2]];$('#mt').textContent=p[0];$('#ml').innerHTML=p[4].map(x=>`<li>${x}</li>`).join('');md.classList.add('on');$('#mc').focus()}else{location.hash='skills'}};
+st.appendChild(el);return{el,cos:Math.cos(a),sin:Math.sin(a),rx:.28+(i%3)*.08,ry:.26+(i%2)*.09,rot:(i%2?-1:1)*(3+(i%5)*2),i}});
+const cl=v=>Math.min(1,Math.max(0,v));
+tn.addEventListener('wheel',e=>{const d=e.deltaY;if(rm||scrollY>2)return;if((d>0&&tgt<1)||(d<0&&tgt>0)){e.preventDefault();tgt=cl(tgt+d*.0008)}},{passive:false});
+let ty=0;tn.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+tn.addEventListener('touchmove',e=>{const y=e.touches[0].clientY,d=ty-y;ty=y;if(rm||scrollY>2)return;if((d>0&&tgt<1)||(d<0&&tgt>0)){e.preventDefault();tgt=cl(tgt+d*.004)}},{passive:false});
+addEventListener('pointermove',e=>{tpx=(e.clientX/innerWidth-.5)*2;tpy=(e.clientY/innerHeight-.5)*2},{passive:true});
+function frame(){const W=tn.clientWidth,H=tn.clientHeight,mob=W<768,span=.55,n=cards.length,fz=mob?-1200:-1700,nz=mob?350:500,pan=mob?20:45;
+const cw=mob?Math.max(130,Math.min(180,W*.38)):Math.max(180,Math.min(270,W*.18));tn.style.perspective=mob?'900px':'1200px';
+cards.forEach(c=>{const l=cl((cur-c.i/n*(1-span))/span),z=fz+l*(nz-fz),o=l<.18?l/.18:l<.82?1:l<.98?(.98-l)/.16:0,s=c.el.style;
+s.width=cw+'px';s.opacity=o;s.pointerEvents=o>.5?'auto':'none';s.zIndex=c.i+1;
+s.transform=`translate3d(calc(-50% + ${c.cos*W*c.rx-px*pan}px),calc(-50% + ${c.sin*H*c.ry-py*pan}px),${z}px) rotateZ(${c.rot}deg)`});
+const t=$('#ttl').style;t.transform=`scale(${cur<.5?.7+cur*.6:1+(cur-.5)*.7})`;t.opacity=cur<.12?.25+cur/.12*.75:cur<.85?1:Math.max(0,(1-cur)/.15);
+$('#hint').style.opacity=Math.max(0,1-cur/.12)}
+(function loop(){cur+=(tgt-cur)*.08;px+=(tpx-px)*.06;py+=(tpy-py)*.06;frame();requestAnimationFrame(loop)})();
+// golden particles
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,ps=[],mx=-999,my=-999;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,vx:(Math.random()-.5)*.35,vy:-Math.random()*.5-.1}))}
+rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function draw(){cx.clearRect(0,0,W,H);for(const p of ps){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*1.5;p.y+=dy/d*1.5}p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);const dk=root.dataset.theme=='dark';cx.fillStyle=dk?'rgba(241,239,234,.45)':'rgba(21,21,20,.4)';cx.shadowColor=dk?'#f1efea':'#151514';cx.shadowBlur=6;cx.fill()}requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
